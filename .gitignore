@@ -1,0 +1,42 @@
+# ---- Операційні системи ----
+# Службові файли, які Windows і macOS створюють у теках самі
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# ---- Редактори та IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- Робочі й тимчасові файли ----
+*.bak
+*.tmp
+*.log
+*.orig
+_tmp/
+
+# ---- Вихідні файли дизайну (не потрібні для роботи сайту) ----
+# Макети й великі оригінали зображень лишаються локально
+*.psd
+*.fig
+*.xcf
+*.ai
+
+# ---- Архіви та звіти ----
+*.zip
+*.rar
+*.7z
+*.docx
+*.pdf
+
+# ---- Node.js (якщо колись додамо інструменти збірки) ----
+node_modules/
+package-lock.json
+npm-debug.log*

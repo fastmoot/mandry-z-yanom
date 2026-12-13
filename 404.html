@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сторінку не знайдено — блог «Мандри з Яном».">
+  <meta name="robots" content="noindex">
+  <title>Сторінку не знайдено — Мандри з Яном</title>
+
+  <!-- Сторінка навмисно самодостатня: без жодного зовнішнього файлу.
+       GitHub Pages показує її для будь-якої неіснуючої адреси, зокрема
+       вкладеної (/репозиторій/а/б). Відносний шлях на кшталт "css/style.css"
+       на такій глибині вказував би в неіснуючу теку, і сторінка лишилась би
+       без оформлення. Тому стилі, іконки та фавікон вбудовані просто сюди. -->
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%232F5D50%22%2F%3E%3Cpath%20d%3D%22M27%2016C27%2022.0751%2022.0751%2027%2016%2027C9.92487%2027%205%2022.0751%205%2016C5%209.92487%209.92487%205%2016%205C22.0751%205%2027%209.92487%2027%2016Z%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23F6EFE3%22%2F%3E%3Cpath%20d%3D%22M21.6533%2010.3467L17.88%2017.88L10.3467%2021.6533L14.12%2014.12L21.6533%2010.3467Z%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke%3D%22%23F6EFE3%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+
+  <!-- Та сама логіка теми, що й на головній: клас ставимо до показу сторінки,
+       щоб не було «спалаху» світлої теми. Ключ localStorage той самий,
+       тож вибір теми, зроблений на сайті, діє й тут. -->
+  <script>
+    (function () {
+      var mode = "system";
+      try { mode = localStorage.getItem("mandry-theme") || "system"; } catch (e) {}
+      var dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.add(dark ? "theme-dark" : "theme-light");
+    })();
+  </script>
+
+  <style>
+    /* ---------- Кольори з Figma-макета, ті самі, що в css/style.css ---------- */
+    :root {
+      --color-primary: #2F5D50;
+      --color-bg: #F6EFE3;
+      --color-surface: #FFFCF6;
+      --color-text: #2B2B2B;
+      --color-muted: #6A6C61;
+      --btn-bg: #2F5D50;
+      --btn-bg-hover: #274D43;
+      --btn-text: #FFFCF6;
+      --shadow: 0 8px 20px rgba(47, 93, 80, 0.18);
+    }
+
+    :root.theme-dark {
+      color-scheme: dark;
+      --color-primary: #8CCBB3;
+      --color-bg: #171C1A;
+      --color-surface: #212826;
+      --color-text: #E9E4D9;
+      --color-muted: #A7AA9F;
+      --btn-bg: #3E7A68;
+      --btn-bg-hover: #4A8C78;
+      --btn-text: #FFFCF6;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Якщо JavaScript вимкнено, клас теми не додасться — тоді орієнтуємось
+       на системне налаштування, щоб сторінка все одно виглядала доречно. */
+    @media (prefers-color-scheme: dark) {
+      :root:not(.theme-light) {
+        color-scheme: dark;
+        --color-primary: #8CCBB3;
+        --color-bg: #171C1A;
+        --color-surface: #212826;
+        --color-text: #E9E4D9;
+        --color-muted: #A7AA9F;
+        --btn-bg: #3E7A68;
+        --btn-bg-hover: #4A8C78;
+        --shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* Шрифти макета без @font-face: woff2 лежать у теці fonts/, а звідси
+       надійного шляху до неї немає. Montserrat та Inter підхопляться, якщо
+       встановлені в системі; інакше беремо системний шрифт — на сторінці
+       помилки це прийнятний компроміс заради незалежності від файлів. */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: clamp(48px, 10vw, 72px) clamp(20px, 8.333vw, 120px);
+      text-align: center;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text);
+      background: var(--color-bg);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.125rem, 1.037rem + 0.376vw, 1.375rem);
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .logo svg { display: block; }
+
+    .code {
+      margin: 0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(4rem, 2.5rem + 6.4vw, 8rem);
+      line-height: 1;
+      color: var(--color-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .title {
+      margin: 0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.574rem + 0.751vw, 2.25rem);
+      line-height: 1.25;
+      color: var(--color-text);
+    }
+
+    .text {
+      margin: 0;
+      max-width: 46ch;
+      color: var(--color-muted);
+    }
+
+    /* Кнопка повторює .btn з основних стилів: ті самі відступи, радіус і перехід */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 8px;
+      padding: 17px 24px;
+      border-radius: 12px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 15px;
+      line-height: 1.6;
+      text-decoration: none;
+      transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--btn-bg-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn svg {
+      display: block;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover svg { transform: translateX(4px); }
+
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .btn svg { transition: none; }
+      .btn:hover svg { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="logo" href="/">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="8" fill="#2F5D50"/>
+      <path d="M27 16C27 22.0751 22.0751 27 16 27C9.92487 27 5 22.0751 5 16C5 9.92487 9.92487 5 16 5C22.0751 5 27 9.92487 27 16Z" stroke="#F6EFE3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21.6533 10.3467L17.88 17.88L10.3467 21.6533L14.12 14.12L21.6533 10.3467Z" stroke="#F6EFE3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Мандри з Яном</span>
+  </a>
+
+  <p class="code">404</p>
+  <h1 class="title">Схоже, цей маршрут загубився</h1>
+  <p class="text">
+    Сторінки за такою адресою немає. Буває — навіть із картою.
+    Повертайтеся на головну, там точно є куди піти.
+  </p>
+
+  <!-- Посилання на корінь сайту, а не на "index.html": так працює і з адреси
+       /репозиторій/нема-такої, і з глибшої /репозиторій/а/б -->
+  <a class="btn" href="/">
+    Повернутись на головну
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4.16667 10H15.8333M10.8333 15L15.8333 10L10.8333 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+
+  <!-- Куди веде «на головну».
+
+       Сайт проєкту на GitHub Pages живе в підтеці /<репозиторій>/, а сайт
+       користувача (репозиторій <нік>.github.io) — просто в /. З адреси
+       самої помилки відрізнити ці випадки неможливо: і /щось-не-те,
+       і /репозиторій/щось-не-те виглядають однаково.
+
+       Тому не вгадуємо, а перевіряємо: пробуємо завантажити фавікон за
+       шляхом з першим сегментом. Завантажився — отже, це підтека сайту
+       й корінь там. Ні — корінь у /.
+
+       Без JavaScript у посиланні лишається "/": для сайту користувача це
+       одразу правильно, для сайту проєкту — відкриє список репозиторіїв,
+       звідки теж можна дійти до сайту. -->
+  <script>
+    (function () {
+      var links = document.querySelectorAll('a[href="/"]');
+
+      function setHome(href) {
+        for (var i = 0; i < links.length; i++) links[i].setAttribute("href", href);
+      }
+
+      var seg = location.pathname.split("/")[1];
+      if (!seg) return; // уже в корені — "/" правильне
+
+      var probe = new Image();
+      probe.onload = function () { setHome("/" + seg + "/"); };
+      probe.src = "/" + seg + "/img/favicon.svg";
+    })();
+  </script>
+
+</body>
+</html>

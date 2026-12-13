@@ -1,0 +1,2269 @@
+/* =========================================================
+   Мандри з Яном — стилі (ЛР5)
+   Значення кольорів, шрифтів і відступів узято з Figma-макета ЛР2
+   ========================================================= */
+
+/* ---------- 0. Локальні шрифти (кирилиця + латиниця, формат woff2) ---------- */
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/inter-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/montserrat-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/montserrat-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ---------- 1. Змінні (Color Styles і Text Styles з Figma) ---------- */
+:root {
+  /* Кольори */
+  --color-primary: #2F5D50;    /* Primary — смарагдовий */
+  --color-secondary: #C46A3C;  /* Secondary — теракота (декор: крапки, лінії) */
+  --color-secondary-text: #A35229; /* темніша теракота для дрібного тексту: контраст 4.8:1 (WCAG AA) */
+  --color-bg: #F6EFE3;         /* Background — пісочний */
+  --color-surface: #FFFCF6;    /* Surface — фон карток */
+  --color-text: #2B2B2B;       /* Text */
+  --color-muted: #6A6C61;      /* Text Muted */
+  --color-line: rgba(47, 93, 80, 0.12);
+
+  /* Шрифти */
+  --font-heading: "Montserrat", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+
+  /* Fluid typography: clamp(мінімум на 375px, плавна зміна, максимум з макета на 1440px) */
+  --fs-h1: clamp(2.25rem, 1.766rem + 2.066vw, 3.625rem);      /* 36 → 58px */
+  --fs-h2: clamp(1.5rem, 1.324rem + 0.751vw, 2rem);           /* 24 → 32px */
+  --fs-h2-about: clamp(1.75rem, 1.574rem + 0.751vw, 2.25rem); /* 28 → 36px */
+  --fs-h2-plans: clamp(1.875rem, 1.655rem + 0.939vw, 2.5rem); /* 30 → 40px */
+  --fs-h2-footer: clamp(1.5rem, 1.368rem + 0.563vw, 1.875rem);/* 24 → 30px */
+  --fs-card-title: clamp(1.25rem, 1.162rem + 0.376vw, 1.5rem);/* 20 → 24px */
+  --fs-logo: clamp(1.125rem, 1.037rem + 0.376vw, 1.375rem);   /* 18 → 22px */
+  --fs-lead: clamp(1rem, 0.978rem + 0.094vw, 1.0625rem);      /* 16 → 17px */
+  --fs-h3: 16px;
+  --fs-body: 16px;
+  --fs-button: 15px;
+  --fs-caption: 12px;
+  --fs-eyebrow: 11px;
+
+  /* Сітка: контент 1200px, gutter 24px; бічні поля плавно 20 → 120px */
+  --container: 1200px;
+  --page-pad: clamp(20px, 8.333vw, 120px); /* 8.333vw = 120px при ширині 1440 */
+  --gutter: 24px;
+  --radius: 12px;
+  --header-h: 64px;
+
+  /* Вертикальні відступи секцій: на телефоні менші, на десктопі як у макеті */
+  --section-py: clamp(48px, 1.5rem + 3.333vw, 72px);
+  --section-pb: clamp(56px, 2rem + 3.333vw, 80px); /* нижній відступ Trips і Reviews */
+}
+
+/* ---------- 2. Базові стилі ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h); /* щоб якорі не ховались під шапку */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3, p, ul, ol, figure, blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Масштабування зображень: ніколи не ширші за контейнер, пропорції зберігаються */
+img,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+address,
+cite {
+  font-style: normal;
+}
+
+/* Контейнер: максимум 1200px контенту, поля плавно змінюються */
+.container {
+  width: 100%;
+  max-width: 1440px; /* 1200px контенту + 2 × 120px полів, як у фреймі Figma */
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+
+/* ---------- 3. Повторювані елементи ---------- */
+
+/* Надзаголовок секції */
+.eyebrow {
+  font-size: var(--fs-eyebrow);
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--color-secondary-text);
+}
+
+.eyebrow--light {
+  color: var(--color-bg);
+}
+
+/* Заголовок секції (h2) */
+.section-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+/* Шапка секції. Mobile: у стовпчик; від 768px — в рядок (див. медіазапит) */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.section-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-head__note {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Кнопка CTA (компонент «Кнопка / Основна»). Висота 58px — зручно для пальця */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 24px;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: var(--fs-button);
+  line-height: 1.6;
+}
+
+/* Посилання «Читати історію →» */
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--color-secondary-text);
+}
+
+/* Сітка карток. Mobile: 1 колонка → планшет: 2 → десктоп: 3 */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  position: sticky; /* шапка «прилипає» при прокрутці */
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header__inner {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header-h);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-logo);
+  line-height: 1.18;
+  color: var(--color-primary);
+}
+
+/* Checkbox прихований візуально, але доступний з клавіатури */
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Бургер-іконка: три смужки, область натискання 44×44px */
+.burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+/* Mobile: меню — випадна панель під шапкою, за замовчуванням згорнута */
+.main-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+  transition: max-height 0.3s ease;
+}
+
+.main-nav__list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--page-pad);
+  font-size: 16px;
+}
+
+.main-nav__list a {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.main-nav a[aria-current="page"] {
+  color: var(--color-secondary-text);
+  text-decoration: underline;
+}
+
+/* Відкриття меню: checkbox відмічено → панель розгортається */
+.nav-toggle:checked ~ .main-nav {
+  max-height: 400px; /* ЛР6: 6 пунктів меню */
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Бургер перетворюється на хрестик */
+.nav-toggle:checked + .burger span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle:checked + .burger span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle:checked + .burger span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  padding: clamp(40px, 1rem + 3.333vw, 64px) 0;
+}
+
+/* Mobile: одна колонка (текст, потім листівка); десктоп: 2 колонки */
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero .eyebrow {
+  color: var(--color-primary);
+  letter-spacing: 1.5px;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 1.18;
+  color: var(--color-primary);
+}
+
+.hero__subtitle {
+  max-width: 500px;
+  font-size: var(--fs-lead);
+  color: var(--color-muted);
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
+/* Фото-листівка: пропорції фото 600×440 зберігаються на будь-якій ширині */
+.postcard {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+}
+
+.postcard__img {
+  width: 100%;
+  aspect-ratio: 600 / 440;
+  object-fit: cover;
+}
+
+.postcard__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  font-size: var(--fs-caption);
+  color: var(--color-bg);
+}
+
+/* ---------- 6. About ---------- */
+.about {
+  padding: clamp(40px, 1rem + 3.333vw, 64px) 0;
+}
+
+/* Mobile: портрет над текстом */
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.author__photo {
+  width: clamp(180px, 40vw, 248px);
+  border-radius: 50%;
+}
+
+.author__caption {
+  font-size: var(--fs-caption);
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 720px;
+}
+
+.about .section-title {
+  font-size: var(--fs-h2-about);
+}
+
+.about__lead {
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+}
+
+.about__muted {
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.about__motto {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+/* ---------- 7. Skills ---------- */
+.skills {
+  padding: var(--section-py) 0;
+  background: var(--color-surface);
+}
+
+/* Mobile: 2 колонки → планшет: 3 → десктоп: 5 */
+.skills__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+/* Mobile: непарна остання навичка займає весь рядок */
+.skill:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.skill__icon {
+  margin-bottom: 10px; /* 16px від іконки до назви */
+}
+
+.skill__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.skill__text {
+  font-size: var(--fs-caption);
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+/* ---------- 8. Trips ---------- */
+.trips {
+  padding: var(--section-py) 0 var(--section-pb);
+}
+
+.trip-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+/* Пропорції фото 384×224 з макета на будь-якій ширині картки */
+.trip-card__img {
+  width: 100%;
+  aspect-ratio: 384 / 224;
+  object-fit: cover;
+}
+
+.trip-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px;
+}
+
+.trip-card__date {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
+.trip-card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-card-title);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.trip-card__text {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* ---------- 9. Reviews ---------- */
+.reviews {
+  padding: var(--section-py) 0 var(--section-pb);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.review__text {
+  font-size: var(--fs-body);
+}
+
+.review__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review__author img {
+  width: 44px;
+  border-radius: 50%;
+}
+
+.review__author > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.review__city {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
+/* ---------- 10. Plans ---------- */
+.plans {
+  padding: clamp(48px, 2rem + 3.333vw, 80px) 0;
+}
+
+/* Mobile: вступ над списком */
+.plans__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.plans__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 480px;
+}
+
+.plans__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h2-plans);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.plans__text {
+  color: var(--color-muted);
+}
+
+.plans__note {
+  font-size: 13px;
+  color: var(--color-primary);
+}
+
+/* Рядок плану: іконка | назва й мета | номер (Flexbox) */
+.plan {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.plan__icon {
+  flex-shrink: 0;
+}
+
+.plan__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.plan__text {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.plan__num {
+  font-size: var(--fs-caption);
+  color: var(--color-secondary-text);
+}
+
+/* ---------- 11. Footer / Contacts ---------- */
+.site-footer {
+  padding: clamp(48px, 1rem + 3.333vw, 64px) 0 28px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* Mobile: заголовок і підказка одне під одним */
+.footer__head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.footer__head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__title {
+  max-width: 700px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h2-footer);
+  line-height: 1.25;
+}
+
+.footer__hint {
+  max-width: 390px;
+  font-size: 14px;
+}
+
+/* Mobile: контакти в стовпчик → від 768px: 3 колонки */
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact__label {
+  font-size: var(--fs-eyebrow);
+}
+
+.contact__value {
+  font-size: var(--fs-body);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-muted);
+  font-size: var(--fs-caption);
+}
+
+/* =========================================================
+   12. МЕДІАЗАПИТИ (Mobile First: базові стилі вище — для телефона,
+   далі ускладнюємо макет зі зростанням ширини екрана)
+   Брейкпоінти: 768px — планшет, 1024px — десктоп
+   ========================================================= */
+
+/* ----- Планшет: від 768px ----- */
+@media (min-width: 768px) {
+  :root {
+    --header-h: 80px;
+  }
+
+  /* ЛР6: горизонтальне меню перенесено на ≥1024px (див. нижче) —
+     з пунктом «Тест» і перемикачем теми воно не вміщується на планшеті */
+
+  /* Шапки секцій: заголовок ліворуч, примітка праворуч */
+  .section-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--gutter);
+  }
+
+  /* About: портрет і текст поруч */
+  .about__inner {
+    grid-template-columns: 240px 1fr;
+    gap: 48px;
+  }
+
+  .skills__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gutter);
+  }
+
+  .skill:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Третя картка на всю ширину, щоб не лишалось порожнього місця */
+  .cards > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* ...а фото в ній нижче, щоб картка не була надто високою */
+  .cards > .trip-card:last-child:nth-child(odd) .trip-card__img {
+    aspect-ratio: 16 / 6;
+  }
+
+  .footer__head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .contacts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gutter);
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
+
+/* ----- Десктоп: від 1024px (макет Figma) ----- */
+@media (min-width: 1024px) {
+  /* Меню знову горизонтальне, бургер і checkbox не потрібні */
+  .nav-toggle,
+  .burger {
+    display: none;
+  }
+
+  .main-nav {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    background: none;
+  }
+
+  .main-nav__list {
+    flex-direction: row;
+    gap: 30px; /* як у макеті */
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .main-nav__list a {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  /* Hero: дві колонки 552 / 600 */
+  .hero__inner {
+    grid-template-columns: 552fr 600fr;
+    gap: 48px;
+  }
+
+  .about__inner {
+    grid-template-columns: 328px 1fr;
+    gap: 80px;
+  }
+
+  .skills__list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .cards > .trip-card:last-child:nth-child(odd) .trip-card__img {
+    aspect-ratio: 384 / 224;
+  }
+
+  .review {
+    min-height: 252px;
+  }
+
+  /* Plans: вступ 384px ліворуч, список праворуч */
+  .plans__inner {
+    grid-template-columns: 384px 1fr;
+    gap: 96px;
+  }
+}
+
+/* =========================================================
+   13. ДЕКОР: ПСЕВДОКЛАСИ (:hover, :focus-visible, :active)
+       ТА ПСЕВДОЕЛЕМЕНТИ (::before, ::after, ::selection)
+   ========================================================= */
+
+/* Виділення тексту в кольорах сайту */
+::selection {
+  background: var(--color-secondary);
+  color: var(--color-surface);
+}
+
+/* Теракотова крапка перед надзаголовком Hero (у макеті — еліпс 7×7) */
+.eyebrow--dot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow--dot::before {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+
+/* Видимий фокус для навігації з клавіатури (Tab) */
+a:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.nav-toggle:focus-visible + .burger {
+  outline: 2px solid var(--color-secondary);
+  border-radius: 8px;
+}
+
+/* --- Меню --- */
+.main-nav a {
+  position: relative;
+  transition: color 0.2s;
+}
+
+.main-nav a:hover {
+  color: var(--color-secondary-text);
+}
+
+/* --- Кнопка CTA --- */
+.btn {
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.btn img {
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  background: #244A40; /* Primary, затемнений на ~20% */
+  box-shadow: 0 8px 20px rgba(47, 93, 80, 0.25);
+}
+
+.btn:hover img {
+  transform: translateX(4px); /* стрілка «тягнеться» вперед */
+}
+
+.btn:active {
+  transform: scale(0.97); /* ефект натискання */
+}
+
+/* --- «Читати історію →» --- */
+.link-more {
+  transition: gap 0.2s;
+}
+
+.link-more:hover {
+  gap: 18px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Картки навичок: смужка-акцент зверху з'являється при наведенні --- */
+.skill {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.25s;
+}
+
+.skill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* --- Картки подорожей і відгуків --- */
+.trip-card,
+.review {
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+/* Лапки-декор у відгуку (великий знак у нижньому куті картки) */
+.review {
+  position: relative;
+}
+
+.review::after {
+  content: "”";
+  position: absolute;
+  right: 20px;
+  bottom: -14px;
+  font-family: var(--font-heading);
+  font-size: 72px;
+  line-height: 1;
+  color: var(--color-secondary);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* --- Рядки планів --- */
+.plan {
+  transition: padding-left 0.25s, background-color 0.25s;
+}
+
+/* --- Контакти у футері --- */
+.contact img {
+  transition: transform 0.2s;
+}
+
+.contact:hover .contact__value {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact:hover img {
+  transform: scale(1.15);
+}
+
+.footer__bottom a:hover {
+  color: var(--color-secondary);
+}
+
+/* --- Портрет: пунктирне «кільце маршруту» при наведенні --- */
+.author__photo {
+  outline: 2px dashed transparent;
+  outline-offset: 8px;
+  transition: outline-color 0.3s;
+}
+
+.author:hover .author__photo {
+  outline-color: var(--color-secondary);
+}
+
+/* Ефекти «підйому» — лише для пристроїв з мишею (на сенсорних hover «залипає») */
+@media (hover: hover) {
+  .skill:hover {
+    background: var(--color-bg);
+  }
+
+  .skill:hover::before {
+    transform: scaleX(1);
+  }
+
+  .trip-card:hover,
+  .review:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(43, 43, 43, 0.08);
+  }
+
+  .plan:hover {
+    padding-left: 8px;
+    background: rgba(255, 252, 246, 0.6);
+  }
+}
+
+/* Десктопне меню: підкреслення-лінія через ::after, що «виростає» зліва */
+@media (min-width: 1024px) {
+  .main-nav a[aria-current="page"] {
+    text-decoration: none;
+  }
+
+  .main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background: var(--color-secondary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .main-nav a:hover::after,
+  .main-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Повага до налаштувань ОС: без анімацій для тих, кому вони заважають */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   14. ЛР6 — ІНТЕРАКТИВНІ ЕЛЕМЕНТИ
+   ========================================================= */
+
+/* ---------- 14.1 Кнопки-<button> на основі .btn ---------- */
+button.btn {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.btn:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* Неактивна кнопка (напр. «Далі», поки не обрано відповідь) */
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Другорядна кнопка: прозорий фон, контур кольору Primary */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1.5px var(--color-primary);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-line);
+  box-shadow: inset 0 0 0 1.5px var(--color-primary);
+}
+
+/* ---------- 14.2 Анкета-тест (завдання 1) ---------- */
+.quiz {
+  padding: var(--section-py) 0 var(--section-pb);
+  background: var(--color-surface);
+}
+
+/* Картка тесту: вміст змінюється JS, ширина обмежена для зручного читання */
+.quiz__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 820px;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
+
+.quiz__question {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-card-title);
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+.quiz__text {
+  max-width: 560px;
+  color: var(--color-muted);
+}
+
+/* Прогрес «Запитання N з 10» + смужка <progress> */
+.quiz__step {
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-secondary-text);
+}
+
+.quiz__progress {
+  width: 100%;
+  height: 6px;
+  margin-top: -12px;
+  border: 0;
+  border-radius: 3px;
+  appearance: none;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.quiz__progress::-webkit-progress-bar {
+  background: var(--color-line);
+}
+
+.quiz__progress::-webkit-progress-value {
+  background: var(--color-secondary);
+  transition: width 0.3s ease;
+}
+
+.quiz__progress::-moz-progress-bar {
+  background: var(--color-secondary);
+}
+
+.quiz__form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.quiz__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.quiz__fieldset legend {
+  margin-bottom: 18px;
+}
+
+/* Варіанти: mobile — стовпчик, від 768px — сітка 2×2 */
+.quiz__options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Варіант відповіді — уся плашка клікабельна (label), висота ≥ 52px для пальця */
+.quiz__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.quiz__option input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primary); /* колір радіокнопки */
+  cursor: pointer;
+}
+
+.quiz__option:hover {
+  border-color: var(--color-primary);
+}
+
+/* :has — підсвічуємо обраний варіант і варіант у фокусі */
+.quiz__option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-line);
+}
+
+.quiz__option:has(input:focus-visible) {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.quiz__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Результат */
+.quiz__result-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz__score {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--color-muted);
+}
+
+.quiz__score-num {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 1;
+  color: var(--color-secondary-text);
+}
+
+.quiz__review {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+/* Кожен рядок розбору: зелена (правильно) або теракотова (помилка) смужка зліва */
+.quiz__review-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--color-surface);
+  border-left: 4px solid var(--color-primary);
+}
+
+.quiz__review-item.is-wrong {
+  border-left-color: var(--color-secondary);
+}
+
+.quiz__review-q {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.quiz__review-a {
+  font-size: 14px;
+  color: var(--color-primary);
+}
+
+.quiz__review-item.is-wrong .quiz__review-a {
+  color: var(--color-secondary-text);
+}
+
+.quiz__review-fact {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+  .quiz__options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quiz__review {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Неактивна «Назад» зберігає контур, щоб було видно, що це кнопка */
+.btn--ghost:disabled {
+  box-shadow: inset 0 0 0 1.5px var(--color-primary);
+}
+
+/* ---------- 14.3 Перемикач теми (завдання 2) ---------- */
+
+/* Розташування в шапці. Mobile: логотип | перемикач | бургер */
+.theme-switch {
+  order: 1;
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+
+.burger {
+  order: 2;
+}
+
+.theme-switch__btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Іконки намальовані лінією кольору тексту кнопки (currentColor) */
+.theme-switch__btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-switch__btn:hover {
+  color: var(--color-primary);
+}
+
+/* Активна тема */
+.theme-switch__btn[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.theme-switch__btn:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Логотип не стискається й не переноситься на 2 рядки */
+.logo {
+  flex-shrink: 0;
+}
+
+.logo__text {
+  white-space: nowrap;
+}
+
+/* Вузькі телефони: щільніша шапка, лише кнопки «Світла» / «Темна» */
+@media (max-width: 479px) {
+  .header__inner {
+    gap: 10px;
+  }
+
+  .logo__text {
+    font-size: 15px;
+  }
+
+  .theme-switch__btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .burger {
+    flex-shrink: 0;
+    width: 40px;
+    padding: 0 8px;
+  }
+
+  .theme-switch__btn[data-theme="system"] {
+    display: none;
+  }
+}
+
+/* Дуже вузькі екрани (<360px): лишаємо тільки іконку логотипа
+   (у посилання є aria-label, тож назва сайту для скрінрідерів не губиться) */
+@media (max-width: 359px) {
+  .logo__text {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: логотип | меню | перемикач */
+  .main-nav {
+    margin-left: auto;
+  }
+
+  .theme-switch {
+    margin-left: 0;
+  }
+}
+
+/* ---------- 14.4 Темна тема: перевизначаємо змінні кольорів ---------- */
+:root.theme-dark {
+  color-scheme: dark; /* темні скролбари й системні елементи форм */
+
+  --color-primary: #8CCBB3;        /* світліший смарагд — читабельний на темному */
+  --color-secondary: #D9824F;
+  --color-secondary-text: #E39A70;
+  --color-bg: #171C1A;
+  --color-surface: #212826;
+  --color-text: #E9E4D9;
+  --color-muted: #A7AA9F;
+  --color-line: rgba(233, 228, 217, 0.12);
+}
+
+/* Елементи з «зашитими» кольорами, які потрібно підправити вручну */
+.theme-dark .btn {
+  background: #3E7A68;
+  color: #FFFCF6;
+}
+
+.theme-dark .btn:hover {
+  background: #4A8C78;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.theme-dark .btn--ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.theme-dark .btn--ghost:hover:not(:disabled) {
+  background: var(--color-line);
+}
+
+.theme-dark .theme-switch__btn[aria-pressed="true"] {
+  background: #3E7A68;
+  color: #FFFCF6;
+}
+
+.theme-dark .postcard {
+  background: #2A4A41;
+}
+
+.theme-dark .postcard__caption {
+  color: #F6EFE3;
+}
+
+/* Футер у темній темі — найтемніший блок сторінки */
+.theme-dark .site-footer {
+  background: #0F1412;
+  color: var(--color-text);
+}
+
+.theme-dark .eyebrow--light {
+  color: var(--color-secondary-text);
+}
+
+/* Зелені SVG-іконки освітлюємо, щоб не губились на темному фоні */
+.theme-dark .skill__icon,
+.theme-dark .plan__icon {
+  filter: brightness(2.2);
+}
+
+@media (hover: hover) {
+  .theme-dark .plan:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .theme-dark .trip-card:hover,
+  .theme-dark .review:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Плавна зміна кольорів при перемиканні теми */
+body,
+.site-header,
+.main-nav,
+.skills,
+.skill,
+.trip-card,
+.review,
+.quiz,
+.quiz__card,
+.quiz__option,
+.site-footer {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s, box-shadow 0.25s;
+}
+
+/* ---------- 14.5 Галерея-слайдер (завдання 3) ---------- */
+.gallery {
+  padding: var(--section-py) 0 var(--section-pb);
+}
+
+.slider {
+  position: relative;
+  max-width: 960px; /* на десктопі фото не на весь екран по висоті (960×540) */
+  margin: 0 auto;
+  border-radius: var(--radius);
+}
+
+.slider:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+
+.slider__frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  touch-action: pan-y; /* вертикальна прокрутка сторінки лишається, горизонтальний свайп — наш */
+  user-select: none;
+}
+
+/* Mobile: 4:3, від 768px — ширше 16:9. Фото обрізається, а не розтягується */
+.slider__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  transition: opacity 0.2s ease;
+}
+
+.slider__img.is-fading {
+  opacity: 0;
+}
+
+.slider__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  font-size: var(--fs-caption);
+  color: var(--color-bg);
+}
+
+.slider__counter {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Кнопки «Попереднє» / «Наступне» поверх фото, область натискання 48×48 */
+.slider__btn {
+  position: absolute;
+  top: calc(50% - 50px); /* по центру фото, з урахуванням підпису */
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 252, 246, 0.85);
+  color: #2F5D50;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.slider__btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.slider__btn--prev { left: 12px; }
+.slider__btn--next { right: 12px; }
+
+.slider__btn:hover {
+  background: #FFFCF6;
+}
+
+.slider__btn:active {
+  transform: scale(0.92);
+}
+
+.slider__btn:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Крапки під слайдером. Сама крапка 10px, але кнопка 28px — легко влучити пальцем */
+.slider__dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.slider__dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider__dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-line);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  transition: width 0.25s, background-color 0.25s;
+}
+
+.slider__dot[aria-current="true"]::before {
+  width: 26px;
+  border-radius: 5px;
+  background: var(--color-secondary);
+  box-shadow: none;
+}
+
+.slider__dot:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  border-radius: 6px;
+}
+
+.theme-dark .slider__frame {
+  background: #2A4A41;
+}
+
+.theme-dark .slider__caption {
+  color: #F6EFE3;
+}
+
+@media (min-width: 768px) {
+  .slider__img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .slider__btn--prev { left: 20px; }
+  .slider__btn--next { right: 20px; }
+}
+
+/* ---------- 14.6 Адаптивність інтерактивних блоків (завдання 4) ---------- */
+
+/* Телефони: кнопки тесту на всю ширину — легше натиснути пальцем */
+@media (max-width: 479px) {
+  .quiz__nav .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .quiz__card > .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .slider__btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .slider__caption {
+    padding: 12px 16px;
+  }
+}
+
+/* Телефон у горизонтальній орієнтації: низький екран —
+   робимо фото слайдера ширшим, щоб воно вміщалось по висоті */
+@media (orientation: landscape) and (max-height: 500px) {
+  .slider__img {
+    aspect-ratio: 21 / 9;
+  }
+
+  .slider {
+    max-width: 720px;
+  }
+}
+
+/* Сенсорні екрани: прибираємо сірий «спалах» при дотику до кнопок */
+@media (hover: none) {
+  .btn,
+  .theme-switch__btn,
+  .slider__btn,
+  .slider__dot,
+  .quiz__option {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* =========================================================
+   15. ЛР7 — МУЛЬТИМЕДІЙНИЙ КОНТЕНТ ТА АНІМАЦІЯ
+   ========================================================= */
+
+/* ---------- 15.1 Секція «Мультимедіа» ---------- */
+.media {
+  padding: var(--section-py) 0 var(--section-pb);
+}
+
+/* Сітка медіаблоків (фото, аудіо, відео). Mobile: 1 колонка */
+.media__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+/* ---------- 15.2 Завдання 1: зображення <img> ---------- */
+.media-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 600px; /* те саме значення, що й атрибут width */
+}
+
+/* Атрибут width="600" задає «рідний» розмір, а CSS робить фото гнучким:
+   на вузькому екрані воно зменшується разом із контейнером */
+.media-photo__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.media-photo__caption {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.media-photo__label {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-secondary-text);
+}
+
+/* ---------- 15.3 Завдання 2: аудіо-картка ---------- */
+.media-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.media-card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-card-title);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.media-card__text {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Плеєр <audio controls> — на всю ширину картки */
+.media-card__audio {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.media-card__meta {
+  font-size: var(--fs-caption);
+  color: var(--color-muted);
+}
+
+.theme-dark .media-card__icon {
+  filter: brightness(2.2);
+}
+
+/* Від 768px: фото і аудіо поруч */
+@media (min-width: 768px) {
+  .media__grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---------- 15.4 Завдання 3: відео ---------- */
+/* Відео займає всю ширину сітки медіаблоків (під фото й аудіо) */
+.media-video {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Атрибути width/height задають пропорції 16:9, а CSS робить плеєр гнучким */
+.media-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000; /* чорні поля, поки не завантажився кадр */
+}
+
+.media-video__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.media-video__meta {
+  flex-shrink: 0;
+  font-size: var(--fs-caption);
+}
+
+/* ---------- 15.5 Завдання 4: галерея-сітка (CSS Grid) ---------- */
+.photo-grid__title {
+  margin: 48px 0 20px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-card-title);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+/* Mobile: 2 однакові колонки (repeat(2, 1fr)), відстань між фото — gap */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.photo-grid__item figure {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Усі фото однакових пропорцій 4:3; object-fit обрізає, а не розтягує */
+.photo-grid__item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Підпис поверх нижньої частини фото */
+.photo-grid__item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  color: #FFFCF6;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Від 768px: 3 колонки, перше фото займає 2 колонки × 2 рядки */
+@media (min-width: 768px) {
+  .photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .photo-grid__item--big {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  /* Велике фото заповнює всю висоту двох рядків */
+  .photo-grid__item--big img {
+    aspect-ratio: auto;
+  }
+}
+
+/* ---------- 15.6 Завдання 5: оформлення мультимедійних елементів ----------
+   Відступи (padding / margin / gap), рамки (border), тіні (box-shadow),
+   заокруглення (border-radius) і вирівнювання (align / justify) */
+
+/* Змінні для тіней і рамок — щоб у темній темі змінити їх в одному місці */
+:root {
+  --media-border: 1px solid var(--color-line);
+  --media-shadow: 0 10px 30px rgba(43, 43, 43, 0.10);
+  --media-shadow-sm: 0 4px 14px rgba(43, 43, 43, 0.08);
+}
+
+:root.theme-dark {
+  --media-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --media-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Фото «Кадр місяця» у стилі фото-картки: світле паспарту, рамка, тінь */
+.media-photo {
+  padding: 12px 12px 16px; /* «поле» навколо фото, знизу ширше — як у полароїда */
+  border: var(--media-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--media-shadow);
+}
+
+.media-photo__img {
+  border-radius: 8px;
+}
+
+.media-photo__caption {
+  padding: 0 4px;
+}
+
+/* Аудіо-картка: рамка, тінь і теракотова смужка-акцент зліва */
+.media-card {
+  border: var(--media-border);
+  border-left: 4px solid var(--color-secondary);
+  box-shadow: var(--media-shadow-sm);
+}
+
+/* Плеєр у рамці-«капсулі» */
+.media-card__audio {
+  border-radius: 999px;
+  outline: 1px solid var(--color-line);
+}
+
+/* Відео: максимум 960px (як атрибут width), по центру, із заокругленням і тінню */
+.media-video {
+  justify-self: center;
+  width: 100%;
+  max-width: 960px;
+  margin-top: 16px;
+}
+
+.media-video__player {
+  /* content-box: рамка додається ззовні, тож кадр лишається точно 16:9 без чорних смуг */
+  box-sizing: content-box;
+  width: calc(100% - 12px);
+  border: 6px solid var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--media-shadow);
+}
+
+.media-video__caption {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Галерея-сітка: заокруглені кути, тонка рамка й тінь у кожного фото */
+.photo-grid__title {
+  text-align: center;
+}
+
+.photo-grid__item figure {
+  border: var(--media-border);
+  border-radius: var(--radius);
+  box-shadow: var(--media-shadow-sm);
+}
+
+/* Від 768px: фото і аудіо-картка вирівняні по вертикалі по центру */
+@media (min-width: 768px) {
+  .media__grid {
+    align-items: center;
+  }
+}
+
+/* ---------- 15.7 Завдання 6: ефекти наведення (:hover) ---------- */
+
+/* Кнопка «Гортати фотоальбом» під галереєю */
+.photo-grid__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.photo-grid__more svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover кнопки: заливка кольором Primary, текст світлий, стрілка зсувається */
+.photo-grid__more .btn--ghost:hover {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.photo-grid__more .btn--ghost:hover svg {
+  transform: translateX(4px);
+}
+
+/* Плеєри: при наведенні контур стає теракотовим */
+.media-card__audio:hover {
+  outline-color: var(--color-secondary);
+}
+
+/* Ефекти «підйому» й масштабування — лише для пристроїв з мишею
+   (на сенсорних екранах hover «залипає» після дотику) */
+@media (hover: hover) {
+  /* Фото «Кадр місяця»: картка піднімається, тінь глибшає, фото яскравіше */
+  .media-photo:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(43, 43, 43, 0.16);
+  }
+
+  .media-photo:hover .media-photo__img {
+    filter: saturate(1.25) brightness(1.05);
+  }
+
+  /* Аудіо-картка: смужка-акцент змінює колір, фон стає світлішим */
+  .media-card:hover {
+    border-left-color: var(--color-primary);
+    background: var(--color-bg);
+  }
+
+  /* Відео: рамка набуває кольору акценту */
+  .media-video__player:hover {
+    border-color: var(--color-secondary);
+    box-shadow: 0 18px 40px rgba(43, 43, 43, 0.18);
+  }
+
+  /* Галерея: фото збільшується всередині рамки (overflow: hidden обрізає краї),
+     підпис піднімається, рамка — кольору акценту */
+  .photo-grid__item figure:hover {
+    border-color: var(--color-secondary);
+  }
+
+  .photo-grid__item figure:hover img {
+    transform: scale(1.08);
+  }
+
+  .photo-grid__item figure:hover figcaption {
+    padding-bottom: 16px;
+  }
+
+  /* Смарагдовий градієнт-підкладка проявляється (opacity 0 → 1) */
+  .photo-grid__item figure:hover figcaption::before {
+    opacity: 1;
+  }
+
+  .theme-dark .media-photo:hover,
+  .theme-dark .media-video__player:hover {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ---------- 15.8 Завдання 7: плавні переходи (transition) ----------
+   transition: властивість тривалість функція-швидкості [затримка].
+   Перелічуємо лише ті властивості, що змінюються при :hover, —
+   так браузер не анімує зайвого й перехід лишається плавним */
+
+/* Фото «Кадр місяця»: підйом картки й тінь — 0.35 с, з м'яким гальмуванням */
+.media-photo {
+  transition: transform 0.35s ease-out, box-shadow 0.35s ease-out,
+              background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Яскравість фото змінюється повільніше — ефект «проявлення» */
+.media-photo__img {
+  transition: filter 0.5s ease;
+}
+
+/* Аудіо-картка: колір смужки й фон */
+.media-card {
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.media-card__audio {
+  transition: outline-color 0.25s ease;
+}
+
+/* Відео: рамка й тінь */
+.media-video__player {
+  transition: border-color 0.3s ease, box-shadow 0.35s ease-out;
+}
+
+/* Галерея: збільшення фото 0.6 с — повільно, «кінематографічно»;
+   cubic-bezier — власна крива швидкості (швидкий старт, плавна зупинка) */
+.photo-grid__item figure {
+  transition: border-color 0.3s ease;
+}
+
+.photo-grid__item img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Підпис: піднімається із затримкою 0.05 с — після початку збільшення фото */
+.photo-grid__item figcaption {
+  transition: padding-bottom 0.3s ease 0.05s;
+}
+
+/* Градієнт не можна анімувати напряму, тому кольорова підкладка — це
+   окремий шар ::before, у якого плавно змінюється прозорість (opacity) */
+.photo-grid__item figcaption::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent, rgba(47, 93, 80, 0.9));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* isolation — щоб z-index: -1 ховав шар під текстом підпису, а не під фото */
+.photo-grid__item figcaption {
+  isolation: isolate;
+}
+
+/* Кнопка: заливка, колір тексту, стрілка */
+.photo-grid__more .btn--ghost {
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.photo-grid__more svg {
+  transition: transform 0.25s ease;
+}
+
+/* ---------- 15.9 Завдання 8: CSS-анімації (@keyframes) ---------- */
+
+/* --- Анімація 1: поява блоку знизу (прозорість + зсув) --- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Поки блок не на екрані — він прозорий (клас .reveal додає js/media.js) */
+.reveal {
+  opacity: 0;
+}
+
+/* Блок дійшов до екрана: animation: назва тривалість функція заповнення.
+   backwards — під час затримки тримаємо стан «from»; після завершення анімація
+   відпускає transform, тож hover-ефекти з завдань 6–7 знову працюють */
+.reveal.is-visible {
+  opacity: 1;
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Фото галереї з'являються по черзі — «хвилею» (animation-delay) */
+.photo-grid__item.is-visible:nth-child(2) { animation-delay: 0.08s; }
+.photo-grid__item.is-visible:nth-child(3) { animation-delay: 0.16s; }
+.photo-grid__item.is-visible:nth-child(4) { animation-delay: 0.24s; }
+.photo-grid__item.is-visible:nth-child(5) { animation-delay: 0.32s; }
+.photo-grid__item.is-visible:nth-child(6) { animation-delay: 0.40s; }
+.media-card.is-visible { animation-delay: 0.12s; }
+
+/* --- Анімація 2: «еквалайзер» в аудіо-картці (масштабування по вертикалі) --- */
+.media-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.eq span {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-secondary);
+  transform-origin: bottom;
+  transform: scaleY(0.25);
+  /* нескінченна анімація «туди-назад»; поки аудіо на паузі — зупинена */
+  animation: eq-bounce 0.9s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+/* Кожна смужка має свою тривалість і затримку — рух виглядає «живим» */
+.eq span:nth-child(2) { animation-duration: 0.7s; animation-delay: -0.3s; }
+.eq span:nth-child(3) { animation-duration: 1.1s; animation-delay: -0.5s; }
+.eq span:nth-child(4) { animation-duration: 0.8s; animation-delay: -0.2s; }
+
+@keyframes eq-bounce {
+  0%   { transform: scaleY(0.25); }
+  50%  { transform: scaleY(1); }
+  100% { transform: scaleY(0.45); }
+}
+
+/* Аудіо грає (клас .is-playing від js/media.js) → анімація рухається */
+.media-card.is-playing .eq span {
+  animation-play-state: running;
+}
+
+/* Повага до налаштувань ОС: без анімацій — одразу кінцевий стан */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    animation: none;
+  }
+
+  .eq span {
+    animation: none;
+  }
+}
+
+/* ---------- 15.10 Атрибуція медіа у футері ---------- */
+.credits {
+  margin-bottom: 24px;
+  font-size: var(--fs-caption);
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.credits a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.credits a:hover {
+  color: var(--color-secondary);
+}
